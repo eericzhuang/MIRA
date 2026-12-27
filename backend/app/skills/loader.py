@@ -77,6 +77,7 @@ class SkillRegistry:
             raise ValueError("skill resource exceeds size limit")
         return content
 
+    @staticmethod
     def _ensure_local_references(value: Any) -> None:
         if isinstance(value, dict):
             for key, child in value.items():
