@@ -46,11 +46,9 @@ The project uses Python-based backend and LLM workflow components, LangGraph orc
 
 ## Current snapshot status
 
-This repository is being assembled as a reviewed portfolio snapshot. The current source subset contains authentication/configuration components, generic core utilities, a privacy-conscious transient-provider retry utility, metadata-only LLM trace primitives, an in-process skill metadata registry, and four common skill definition bundles (manifests, schemas, and fictional placeholder examples). Isolated unit tests accompany the retry, trace, and registry utilities. The skill bundles are metadata and interface contracts only; they do not include patient cases, clinical datasets, or production prompts. This is not yet a complete, standalone runnable release. Clinical domain models, the original LLM client, evidence, database, and patient-facing workflow modules remain under review and have not been copied into this repository. See [SECURITY.md](SECURITY.md) for the current release checks.
+This repository is a reviewed portfolio snapshot, not a mirror of the private development repository and not yet a complete, standalone runnable release. It currently contains authentication/configuration components, generic core utilities, a privacy-conscious transient-provider retry utility, metadata-only LLM trace primitives, an in-process skill metadata registry, a constrained skill-bundle loader, and four common skill definition bundles (manifests, schemas, and fictional placeholder examples). Isolated unit tests accompany these utilities. The loader validates JSON Schema contracts and rejects manifest-controlled path escapes, symbolic links, duplicate skill names, oversized files, and duplicate YAML keys. Clinical domain models, the original LLM client, evidence, database, patient-facing workflows, and clinical orchestration remain excluded. See [SECURITY.md](SECURITY.md) for release checks.
 
 ## Privacy and release scope
-
-This portfolio repository is a curated snapshot, not a mirror of the private development repository.
 
 - Patient-level records, EHR exports, report identifiers, and clinical source documents are excluded.
 - Internal meeting notes, handoff materials, experiment logs, and non-public operational documents are excluded.

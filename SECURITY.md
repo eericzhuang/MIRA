@@ -2,7 +2,7 @@
 
 ## Release status
 
-This repository is a staged, curated snapshot and is not yet a complete runnable release. It contains authentication/configuration code, generic core utilities, a retry utility, metadata-only trace primitives, a skill metadata registry, and four common skill definition bundles with schemas and fictional placeholder examples. The original development repository remains private.
+This repository is a staged, curated snapshot and is not yet a complete runnable release. It contains authentication/configuration code, generic core utilities, a retry utility, metadata-only trace primitives, a skill metadata registry and constrained skill-bundle loader, plus four common skill definition bundles with schemas and fictional placeholder examples. The original development repository remains private.
 
 ## Data excluded from this snapshot
 
@@ -25,11 +25,13 @@ The original frontend data files were reviewed and excluded because they contain
 
 The original LLM client records provider exception text in trace records in some request paths. Provider errors can echo request fragments; therefore the original client and its trace persistence path have not been copied. This portfolio snapshot instead includes a standalone metadata-only trace helper that records operation, model, duration, success, and exception class, without accepting raw prompts, completions, or exception messages.
 
-The original API router includes case, document, fact, workflow, result, and review endpoints that return case-linked content. Those routes are not included here. The original LangGraph nodes also join patient context, prior consultation history, guideline retrieval, physician feedback, and generated answers; they remain excluded pending a data-flow and authorization review.
+The original API router includes case, document, fact, workflow, result, and review endpoints that return case-linked content. Those routes are not included here. The original LangGraph nodes join patient context, prior consultation history, guideline retrieval, physician feedback, and generated answers; they remain excluded pending a data-flow and authorization review.
+
+The original skill loader accepts manifest-provided schema filenames and reads those paths without constraining them to the skill directory. It also silently overwrites duplicate skill names and has no per-file size limit. This snapshot does not copy that implementation. Its replacement uses safe YAML parsing with duplicate-key rejection, confines schema paths to each skill directory, rejects symbolic links and oversized resources, validates schema definitions, rejects duplicate skill names, and reports sanitized per-file errors.
 
 ## Scope and limitations
 
-The reviewed additions beyond authentication/configuration are generic error-code, exception, ID-generation, transient-retry, metadata-only trace, and skill-metadata utilities, plus four common skill bundles containing only manifests, JSON schemas, and fictional placeholder examples. The retry utility intentionally avoids logging raw provider exception messages because they may echo request fragments. No patient-level case content, production prompts, or clinical source corpus is included. Clinical domain schemas, evidence construction, guideline retrieval, database-backed learning, and patient-facing workflow modules remain excluded pending further review. The full test suite has not been run in this portfolio repository. Do not treat this snapshot as deployment-ready or as a clinically validated system.
+The reviewed additions beyond authentication/configuration are generic error-code, exception, ID-generation, transient-retry, metadata-only trace, skill metadata, and constrained loader utilities, plus four common skill bundles containing only manifests, JSON schemas, and fictional placeholder examples. The retry utility intentionally avoids logging raw provider exception messages because they may echo request fragments. No patient-level case content, production prompts, or clinical source corpus is included. Clinical domain schemas, evidence construction, guideline retrieval, database-backed learning, and patient-facing workflow modules remain excluded pending further review. The full test suite has not been run in this portfolio repository. Do not treat this snapshot as deployment-ready or as a clinically validated system.
 
 ## Release checklist
 
