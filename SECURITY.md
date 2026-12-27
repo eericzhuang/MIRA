@@ -2,7 +2,7 @@
 
 ## Release status
 
-This repository is a staged, curated snapshot and is not yet a complete runnable release. It contains authentication/configuration code, generic core utilities, a retry utility, a skill metadata registry, and four common skill definition bundles with schemas and fictional placeholder examples. The original development repository remains private.
+This repository is a staged, curated snapshot and is not yet a complete runnable release. It contains authentication/configuration code, generic core utilities, a retry utility, metadata-only trace primitives, a skill metadata registry, and four common skill definition bundles with schemas and fictional placeholder examples. The original development repository remains private.
 
 ## Data excluded from this snapshot
 
@@ -21,8 +21,20 @@ The original frontend data files were reviewed and excluded because they contain
 - Never commit a populated .env file or production credentials.
 - The frontend login page does not expose demo usernames, password hints, or quick-login buttons.
 
+## Reviewed design risks in the source repository
+
+The original LLM client records provider exception text in trace records in some request paths. Provider errors can echo request fragments; therefore the original client and its trace persistence path have not been copied. This portfolio snapshot instead includes a standalone metadata-only trace helper that records operation, model, duration, success, and exception class, without accepting raw prompts, completions, or exception messages.
+
+The original API router includes case, document, fact, workflow, result, and review endpoints that return case-linked content. Those routes are not included here. The original LangGraph nodes also join patient context, prior consultation history, guideline retrieval, physician feedback, and generated answers; they remain excluded pending a data-flow and authorization review.
+
 ## Scope and limitations
 
-The reviewed additions beyond authentication/configuration are generic error-code, exception, ID-generation, transient-retry, and skill-metadata utilities, plus four common skill bundles containing only manifests, JSON schemas, and fictional placeholder examples. The retry utility intentionally avoids logging raw provider exception messages because they may echo request fragments. No patient-level case content, production prompts, or clinical source corpus is included. Clinical domain schemas, evidence construction, guideline retrieval, database-backed learning, and patient-facing workflow modules remain excluded pending further review. The full test suite has not been run in this portfolio repository. Do not treat this snapshot as deployment-ready or as a clinically validated system.
+The reviewed additions beyond authentication/configuration are generic error-code, exception, ID-generation, transient-retry, metadata-only trace, and skill-metadata utilities, plus four common skill bundles containing only manifests, JSON schemas, and fictional placeholder examples. The retry utility intentionally avoids logging raw provider exception messages because they may echo request fragments. No patient-level case content, production prompts, or clinical source corpus is included. Clinical domain schemas, evidence construction, guideline retrieval, database-backed learning, and patient-facing workflow modules remain excluded pending further review. The full test suite has not been run in this portfolio repository. Do not treat this snapshot as deployment-ready or as a clinically validated system.
 
-Before any public release, review the complete staged tree for sensitive data, secrets, third-party license obligations, and authorization to redistribute each included component.
+## Release checklist
+
+Before any public release:
+- Review the complete staged tree for sensitive data, secrets, and hidden/generated files.
+- Confirm third-party license obligations and team authorization to redistribute every included component, including the selected license.
+- Run the documented backend tests and skill validation in a clean environment.
+- Verify that authentication, API access controls, logging, and data-retention behavior are appropriate for the actual deployment context.
