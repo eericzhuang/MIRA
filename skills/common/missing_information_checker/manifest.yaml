@@ -1,0 +1,10 @@
+name: missing_information_checker
+display_name: 缺失信息检查
+version: 0.1.0
+category: validation
+description: 检查演示病例的数据类别完整性。
+input_schema: input_schema.json
+output_schema: output_schema.json
+required_capabilities: []
+risk_level: medium
+human_review_required: true

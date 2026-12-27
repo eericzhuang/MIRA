@@ -1,0 +1,10 @@
+name: evidence_chain_builder
+display_name: 证据链构建
+version: 0.1.0
+category: evidence
+description: 将 Mock Claim 与标准化事实来源关联。
+input_schema: input_schema.json
+output_schema: output_schema.json
+required_capabilities: []
+risk_level: high
+human_review_required: true

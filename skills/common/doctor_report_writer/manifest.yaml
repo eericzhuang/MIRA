@@ -1,0 +1,10 @@
+name: doctor_report_writer
+display_name: 审核报告草稿
+version: 0.1.0
+category: report
+description: 生成仅供开发测试的结构化报告草稿。
+input_schema: input_schema.json
+output_schema: output_schema.json
+required_capabilities: []
+risk_level: high
+human_review_required: true

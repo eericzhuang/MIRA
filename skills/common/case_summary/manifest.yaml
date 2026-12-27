@@ -1,0 +1,10 @@
+name: case_summary
+display_name: 病例摘要
+version: 0.1.0
+category: summary
+description: 对标准化虚构病例生成开发测试摘要。
+input_schema: input_schema.json
+output_schema: output_schema.json
+required_capabilities: []
+risk_level: low
+human_review_required: true
