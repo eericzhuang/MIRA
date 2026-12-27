@@ -44,6 +44,10 @@ Quantitative findings are not reproduced in this portfolio snapshot. Any externa
 
 The project uses Python-based backend and LLM workflow components, LangGraph orchestration, FastAPI services, structured evaluation tooling, and a browser-based interface. The system has been developed to work with Qwen through an OpenAI-compatible API and supports PostgreSQL-backed persistence.
 
+## Current snapshot status
+
+This repository is being assembled as a reviewed portfolio snapshot. The current source subset contains authentication and configuration components only; it is not yet a complete, standalone runnable release. Additional application modules will be added only after review and sanitization. See [SECURITY.md](SECURITY.md) for the current release checks.
+
 ## Privacy and release scope
 
 This portfolio repository is a curated snapshot, not a mirror of the private development repository.
