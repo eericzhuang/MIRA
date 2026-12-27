@@ -1,0 +1,57 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+coverage/
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
+
+# Databases, uploads, and generated artifacts
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+artifacts/
+build/
+tmp/
+
+# Patient-level data, EHR exports, and derived clinical datasets
+data/
+datasets/
+data_format_*/
+cases/
+patient_records/
+ehr_exports/
+clinical_exports/
+*.xlsx
+*.xls
+*.csv
+*.parquet
+*.feather
+*.dta
+
+# Experiment outputs and internal working materials
+results/
+experiment_logs/
+meeting_notes/
+handoff/
+private_docs/
