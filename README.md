@@ -46,7 +46,7 @@ The project uses Python-based backend and LLM workflow components, LangGraph orc
 
 ## Current snapshot status
 
-This repository is being assembled as a reviewed portfolio snapshot. The current source subset contains authentication and configuration components only; it is not yet a complete, standalone runnable release. Additional application modules will be added only after review and sanitization. See [SECURITY.md](SECURITY.md) for the current release checks.
+This repository is being assembled as a reviewed portfolio snapshot. The current source subset contains authentication and configuration components plus three generic core utilities for error codes, application exceptions, and ID generation. It is not yet a complete, standalone runnable release. Clinical workflow, data-model, LLM, and database modules remain under review and have not been copied into this repository. See [SECURITY.md](SECURITY.md) for the current release checks.
 
 ## Privacy and release scope
 

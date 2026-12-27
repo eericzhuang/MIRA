@@ -2,7 +2,7 @@
 
 ## Release status
 
-This repository is a staged, curated snapshot and is not yet a complete runnable release. The original development repository remains private.
+This repository is a staged, curated snapshot and is not yet a complete runnable release. It currently contains authentication/configuration code and a small set of generic core utilities. The original development repository remains private.
 
 ## Data excluded from this snapshot
 
@@ -23,6 +23,6 @@ The original frontend data files were reviewed and excluded because they contain
 
 ## Scope and limitations
 
-The current code subset has not yet been integrated with the remaining backend modules, and the full test suite has not been run in this portfolio repository. Do not treat this snapshot as deployment-ready or as a clinically validated system.
+Only generic error-code, exception, and ID-generation utilities have been added beyond the authentication/configuration subset. Clinical domain schemas, evidence construction, guideline retrieval, database-backed learning, and patient-facing workflow modules remain excluded pending further review. The full test suite has not been run in this portfolio repository. Do not treat this snapshot as deployment-ready or as a clinically validated system.
 
 Before any public release, review the complete staged tree for sensitive data, secrets, third-party license obligations, and authorization to redistribute each included component.
