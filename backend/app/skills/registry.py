@@ -25,6 +25,8 @@ def register(meta: SkillMeta) -> Callable[[F], F]:
         raise ValueError("skill name must not be empty")
 
     def decorator(fn: F) -> F:
+        if meta.name in SKILLS:
+            raise ValueError("skill name is already registered")
         SKILLS[meta.name] = meta
         setattr(fn, "meta", meta)
         return cast(F, fn)

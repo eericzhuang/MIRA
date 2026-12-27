@@ -7,10 +7,12 @@ not accepted by this API.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+import re
 from time import monotonic
 from typing import Callable, TypeVar
 
 T = TypeVar("T")
+_LABEL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,79}$")
 
 
 @dataclass(frozen=True)
@@ -34,6 +36,10 @@ class TraceRecorder:
         return tuple(self._records)
 
     def run(self, operation: str, model: str, call: Callable[[], T]) -> T:
+        if not isinstance(operation, str) or not _LABEL.fullmatch(operation):
+            raise ValueError("operation must be a short, non-sensitive label")
+        if not isinstance(model, str) or not _LABEL.fullmatch(model):
+            raise ValueError("model must be a short, non-sensitive label")
         started = monotonic()
         try:
             result = call()

@@ -39,3 +39,21 @@ def test_sink_receives_same_metadata_record() -> None:
     recorder.run("embedding", "test-embedding", lambda: [0.1, 0.2])
     assert len(captured) == 1
     assert captured[0] == recorder.records[0]
+
+
+
+def test_sensitive_trace_labels_are_rejected_before_call() -> None:
+    recorder = TraceRecorder()
+    called = False
+
+    def operation() -> str:
+        nonlocal called
+        called = True
+        return "should not run"
+
+    with pytest.raises(ValueError, match="non-sensitive label"):
+        recorder.run("patient Jane Doe", "test-model", operation)
+    with pytest.raises(ValueError, match="non-sensitive label"):
+        recorder.run("completion", "model with patient data", operation)
+    assert called is False
+    assert recorder.records == ()
