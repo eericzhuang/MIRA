@@ -6,8 +6,8 @@ not accepted by this API.
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
 import re
+from dataclasses import asdict, dataclass
 from time import monotonic
 from typing import Callable, TypeVar
 

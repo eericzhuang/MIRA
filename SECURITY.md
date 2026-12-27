@@ -18,7 +18,8 @@ The original frontend data files were reviewed and excluded because they contain
 - No built-in signing secret or shared demo password is provided.
 - Set AUTH_SECRET to a long, randomly generated value before issuing tokens.
 - Never commit a populated .env file or production credentials.
-- The account database service and demo-account seeding implementation are excluded from this snapshot. The frontend login file is UI-only and its API endpoints are not included.
+- A production client should use an appropriately secured session design (for example, Secure, HttpOnly, SameSite cookies) rather than exposing bearer tokens to browser JavaScript storage.
+- The account database service, demo-account seeding implementation, and frontend login UI are excluded from this snapshot. The original login UI persisted bearer tokens in localStorage; it was not suitable as a standalone production authentication example and was not migrated.
 
 ## Reviewed design risks in the source repository
 
