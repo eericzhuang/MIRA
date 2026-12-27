@@ -88,7 +88,7 @@ class SkillRegistry:
                 SkillRegistry._ensure_local_references(child)
         elif isinstance(value, list):
             for child in value:
-                self._ensure_local_references(child)
+                SkillRegistry._ensure_local_references(child)
 
     def _schema_file(self, skill_dir: Path, filename: Any) -> dict[str, Any]:
         if not isinstance(filename, str) or not _SAFE_NAME.fullmatch(filename):
