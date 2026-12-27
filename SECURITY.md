@@ -31,12 +31,16 @@ The original skill loader accepts manifest-provided schema filenames and reads t
 
 ## Scope and limitations
 
-The reviewed additions beyond authentication/configuration are generic error-code, exception, ID-generation, transient-retry, metadata-only trace, skill metadata, and constrained loader utilities, plus four common skill bundles containing only manifests, JSON schemas, and fictional placeholder examples. The retry utility intentionally avoids logging raw provider exception messages because they may echo request fragments. No patient-level case content, production prompts, or clinical source corpus is included. Clinical domain schemas, evidence construction, guideline retrieval, database-backed learning, and patient-facing workflow modules remain excluded pending further review. The full test suite has not been run in this portfolio repository. Do not treat this snapshot as deployment-ready or as a clinically validated system.
+The reviewed additions beyond authentication/configuration are generic error-code, exception, ID-generation, transient-retry, metadata-only trace, skill metadata, and constrained loader utilities, plus four common skill bundles containing only manifests, JSON schemas, and fictional placeholder examples. The retry utility intentionally avoids logging raw provider exception messages because they may echo request fragments. No patient-level case content, production prompts, or clinical source corpus is included. Clinical domain schemas, evidence construction, guideline retrieval, database-backed learning, and patient-facing workflow modules remain excluded pending further review. The isolated tests and CI validate only this curated subset; they do not establish clinical safety, deployment readiness, or security of the original application.
+
+## License and authorization
+
+The source repository contains an MIT license, but team authorization for this curated repository's redistribution terms has not yet been independently confirmed. Keep this repository private until the project team confirms the applicable license and approves the release scope. Do not treat the presence of a copied LICENSE file as proof of that approval.
 
 ## Release checklist
 
 Before any public release:
 - Review the complete staged tree for sensitive data, secrets, and hidden/generated files.
 - Confirm third-party license obligations and team authorization to redistribute every included component, including the selected license.
-- Run the documented backend tests and skill validation in a clean environment.
+- Run the isolated snapshot tests in a clean environment and review the CI result.
 - Verify that authentication, API access controls, logging, and data-retention behavior are appropriate for the actual deployment context.

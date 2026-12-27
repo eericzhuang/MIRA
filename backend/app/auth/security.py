@@ -30,10 +30,14 @@ def verify_password(password: str, stored: str) -> bool:
         algorithm, iterations, salt_hex, digest_hex = stored.split("$")
         if algorithm != "pbkdf2_sha256":
             return False
+        rounds = int(iterations)
+        if not 1 <= rounds <= 2_000_000:
+            return False
         expected = bytes.fromhex(digest_hex)
-        candidate = hashlib.pbkdf2_hmac(
-            "sha256", password.encode("utf-8"), bytes.fromhex(salt_hex), int(iterations)
-        )
+        salt = bytes.fromhex(salt_hex)
+        if len(salt) != 16 or len(expected) != hashlib.sha256().digest_size:
+            return False
+        candidate = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, rounds)
     except (ValueError, TypeError):
         return False
     return hmac.compare_digest(candidate, expected)
@@ -51,8 +55,9 @@ def _unb64(text: str) -> bytes:
 def _sign(payload: str) -> str:
     if not SETTINGS.auth_secret:
         raise RuntimeError("AUTH_SECRET must be configured before issuing or verifying tokens")
-    signature = hmac.new(SETTINGS.auth_secret.encode("utf-8"), payload.encode("utf-8"),
-                         hashlib.sha256).digest()
+    signature = hmac.new(
+        SETTINGS.auth_secret.encode("utf-8"), payload.encode("utf-8"), hashlib.sha256
+    ).digest()
     return _b64(signature)
 
 
@@ -71,16 +76,18 @@ def verify_token(token: str) -> dict | None:
         body, signature = token.split(".", 1)
         payload = _unb64(body).decode("utf-8")
         user_id, role, expiry = payload.rsplit(":", 2)
+        expires_at = int(expiry)
     except (ValueError, UnicodeDecodeError):
         return None
     if not hmac.compare_digest(signature, _sign(payload)):
         return None
-    if int(expiry) < int(time.time()):
+    if expires_at < int(time.time()):
         return None
-    return {"user_id": user_id, "role": role, "exp": int(expiry)}
+    return {"user_id": user_id, "role": role, "exp": expires_at}
 
 
 def token_payload(user: dict) -> str:
     """Compact JSON of the non-sensitive user fields (handy for logging/debug)."""
-    return json.dumps({k: user.get(k) for k in ("user_id", "username", "role")},
-                      ensure_ascii=False)
+    return json.dumps(
+        {key: user.get(key) for key in ("user_id", "username", "role")}, ensure_ascii=False
+    )

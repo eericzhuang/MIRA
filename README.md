@@ -46,7 +46,15 @@ The project uses Python-based backend and LLM workflow components, LangGraph orc
 
 ## Current snapshot status
 
-This repository is a reviewed portfolio snapshot, not a mirror of the private development repository and not yet a complete, standalone runnable release. It currently contains authentication/configuration components, generic core utilities, a privacy-conscious transient-provider retry utility, metadata-only LLM trace primitives, an in-process skill metadata registry, a constrained skill-bundle loader, and four common skill definition bundles (manifests, schemas, and fictional placeholder examples). Isolated unit tests accompany these utilities. The loader validates JSON Schema contracts and rejects manifest-controlled path escapes, symbolic links, duplicate skill names, oversized files, and duplicate YAML keys. Clinical domain models, the original LLM client, evidence, database, patient-facing workflows, and clinical orchestration remain excluded. See [SECURITY.md](SECURITY.md) for release checks.
+This repository is a reviewed portfolio snapshot, not a mirror of the private development repository and not yet a complete, standalone runnable release. It currently contains authentication/configuration components, generic core utilities, a privacy-conscious transient-provider retry utility, metadata-only LLM trace primitives, an in-process skill metadata registry, a constrained skill-bundle loader, and four common skill definition bundles (manifests, schemas, and fictional placeholder examples). The isolated snapshot test suite is run by GitHub Actions using the limited dependencies in `backend/requirements-dev.txt`. Clinical domain models, the original LLM client, evidence, database, patient-facing workflows, and clinical orchestration remain excluded. See [SECURITY.md](SECURITY.md) for release checks.
+
+## Local validation
+
+```bash
+python -m pip install -r backend/requirements-dev.txt
+cd backend
+PYTHONPATH=. python -m pytest -q
+```
 
 ## Privacy and release scope
 
