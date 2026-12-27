@@ -10,9 +10,9 @@ from app.auth import security
 
 
 def test_password_hash_roundtrip():
-    stored = security.hash_password("mira1234")
+    stored = security.hash_password("unit-test-password")
     assert stored.startswith("pbkdf2_sha256$")
-    assert security.verify_password("mira1234", stored)
+    assert security.verify_password("unit-test-password", stored)
     assert not security.verify_password("wrong", stored)
 
 
@@ -53,7 +53,7 @@ def test_login_success_and_bad_credentials(monkeypatch):
     monkeypatch.setattr(server, "database_configured", lambda: True)
 
     def _auth(username, password):
-        if username == "li" and password == "mira1234":
+        if username == "li" and password == "unit-test-password":
             return {"token": "tok-123", "user": {"user_id": "d1", "role": "doctor",
                                                  "display_name": "李医生"}}
         return None
@@ -61,7 +61,7 @@ def test_login_success_and_bad_credentials(monkeypatch):
     monkeypatch.setattr(server, "authenticate", _auth)
     client = TestClient(server.app)
 
-    ok = client.post("/api/auth/login", json={"username": "li", "password": "mira1234"})
+    ok = client.post("/api/auth/login", json={"username": "li", "password": "unit-test-password"})
     assert ok.status_code == 200
     assert ok.json()["token"] == "tok-123"
     assert ok.json()["user"]["role"] == "doctor"
