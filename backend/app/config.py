@@ -70,8 +70,6 @@ class Settings:
     # Auth: HMAC secret for signing bearer tokens and token lifetime (seconds).
     auth_secret: str = ""
     auth_token_ttl: int = 43200  # 12h
-    # Shared demo password for the seeded accounts (login screen shows a hint).
-    seed_password: str = ""
     # Qwen 3.7 defaults to thinking, so explicitly disable it unless requested.
     enable_thinking: bool = False
     # Low temperature: this is a clinical-reasoning tool, we want stable output.
@@ -110,7 +108,6 @@ def get_settings() -> Settings:
         vl_model=os.getenv("QWEN_VL_MODEL", "qwen-vl-max").strip(),
         auth_secret=os.getenv("AUTH_SECRET", "").strip(),
         auth_token_ttl=int(os.getenv("AUTH_TOKEN_TTL", "43200")),
-        seed_password=os.getenv("SEED_PASSWORD", "").strip(),
     )
 
 

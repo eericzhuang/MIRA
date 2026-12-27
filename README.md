@@ -42,11 +42,11 @@ Quantitative findings are not reproduced in this portfolio snapshot. Any externa
 
 ## Technology
 
-The project uses Python-based backend and LLM workflow components, LangGraph orchestration, FastAPI services, structured evaluation tooling, and a browser-based interface. The system has been developed to work with Qwen through an OpenAI-compatible API and supports PostgreSQL-backed persistence.
+The full research system uses Python-based backend and LLM workflow components, LangGraph orchestration, FastAPI services, structured evaluation tooling, and a browser-based interface. This curated subset does not include the API server or LLM execution path. The system has been developed to work with Qwen through an OpenAI-compatible API and supports PostgreSQL-backed persistence.
 
 ## Current snapshot status
 
-This repository is a reviewed portfolio snapshot, not a mirror of the private development repository and not yet a complete, standalone runnable release. It currently contains authentication/configuration components, generic core utilities, a privacy-conscious transient-provider retry utility, metadata-only LLM trace primitives, an in-process skill metadata registry, a constrained skill-bundle loader, and four common skill definition bundles (manifests, schemas, and fictional placeholder examples). The isolated snapshot test suite is run by GitHub Actions using the limited dependencies in `backend/requirements-dev.txt`. Clinical domain models, the original LLM client, evidence, database, patient-facing workflows, and clinical orchestration remain excluded. See [SECURITY.md](SECURITY.md) for release checks.
+This repository is a reviewed portfolio snapshot, not a mirror of the private development repository and not yet a complete, standalone runnable release. It currently contains authentication token/configuration primitives, generic core utilities, a privacy-conscious transient-provider retry utility, metadata-only LLM trace primitives, an in-process skill metadata registry, a constrained skill-bundle loader, and four common skill definition bundles (manifests, schemas, and fictional placeholder examples). The isolated snapshot test suite is run by GitHub Actions using the limited dependencies in `backend/requirements-dev.txt`. The database-backed account service and demo-account seeding code are also excluded. The frontend login file is a UI fragment only; this snapshot does not include its API server. Clinical domain models, the original LLM client, evidence, database, patient-facing workflows, and clinical orchestration remain excluded. See [SECURITY.md](SECURITY.md) for release checks.
 
 ## Local validation
 
