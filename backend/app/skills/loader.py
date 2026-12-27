@@ -46,6 +46,7 @@ class SkillDefinition:
     version: str
     category: str
     description: str
+    disease: str | None
     required_capabilities: tuple[str, ...]
     risk_level: str
     human_review_required: bool
@@ -76,6 +77,18 @@ class SkillRegistry:
             raise ValueError("skill resource exceeds size limit")
         return content
 
+    def _ensure_local_references(value: Any) -> None:
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key in {"$ref", "$dynamicRef"} and (
+                    not isinstance(child, str) or not child.startswith("#")
+                ):
+                    raise ValueError("external schema references are not allowed")
+                self._ensure_local_references(child)
+        elif isinstance(value, list):
+            for child in value:
+                self._ensure_local_references(child)
+
     def _schema_file(self, skill_dir: Path, filename: Any) -> dict[str, Any]:
         if not isinstance(filename, str) or not _SAFE_NAME.fullmatch(filename):
             raise ValueError("schema filename is invalid")
@@ -85,6 +98,7 @@ class SkillRegistry:
         schema = json.loads(content)
         if not isinstance(schema, dict):
             raise ValueError("schema root must be an object")
+        self._ensure_local_references(schema)
         Draft202012Validator.check_schema(schema)
         return schema
 
@@ -135,12 +149,19 @@ class SkillRegistry:
 
                 input_schema = self._schema_file(current_path, data["input_schema"])
                 output_schema = self._schema_file(current_path, data["output_schema"])
+                description = data.get("description", "")
+                disease = data.get("disease")
+                if not isinstance(description, str):
+                    raise ValueError("description must be a string")
+                if disease is not None and not isinstance(disease, str):
+                    raise ValueError("disease must be a string")
                 item = SkillDefinition(
                     name=name,
                     display_name=data["display_name"],
                     version=data["version"],
                     category=data["category"],
-                    description=str(data.get("description", "")),
+                    description=description,
+                    disease=disease,
                     required_capabilities=tuple(capabilities),
                     risk_level=risk,
                     human_review_required=human_review,

@@ -71,6 +71,16 @@ def test_rejects_duplicate_yaml_keys(tmp_path: Path) -> None:
     assert registry.errors == ["sample/manifest.yaml: ValueError"]
 
 
+def test_rejects_external_schema_references(tmp_path: Path) -> None:
+    folder = _bundle(tmp_path)
+    (folder / "input.json").write_text(
+        '{"$ref":"https://example.invalid/schema.json"}', encoding="utf-8"
+    )
+    registry = SkillRegistry(tmp_path)
+    assert registry.reload() == []
+    assert registry.errors == ["sample/manifest.yaml: ValueError"]
+
+
 def test_error_messages_do_not_include_manifest_values(tmp_path: Path) -> None:
     folder = _bundle(tmp_path)
     (folder / "manifest.yaml").write_text(
