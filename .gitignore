@@ -48,6 +48,12 @@ clinical_exports/
 *.parquet
 *.feather
 *.dta
+*.jsonl
+*.jsonl.gz
+*.ndjson
+*.pdf
+*.doc
+*.docx
 
 # Experiment outputs and internal working materials
 results/
