@@ -85,7 +85,7 @@ class SkillRegistry:
                     not isinstance(child, str) or not child.startswith("#")
                 ):
                     raise ValueError("external schema references are not allowed")
-                self._ensure_local_references(child)
+                SkillRegistry._ensure_local_references(child)
         elif isinstance(value, list):
             for child in value:
                 self._ensure_local_references(child)
