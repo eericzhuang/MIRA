@@ -26,7 +26,7 @@ def test_password_verify_rejects_garbage() -> None:
 
 
 def test_token_signing_fails_closed_without_secret(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(security, "SETTINGS", SimpleNamespace(auth_secret=""))
+    monkeypatch.setattr(security, "SETTINGS", SimpleNamespace(auth_secret="", auth_token_ttl=60))
     with pytest.raises(RuntimeError, match="AUTH_SECRET"):
         security.create_token("user-1", "reviewer")
     assert security.verify_token("anything") is None
